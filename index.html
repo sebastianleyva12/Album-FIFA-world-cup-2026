@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Álbum FIFA World Cup 2026</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:20px;
+    background:#ececec;
+    font-family:Arial,sans-serif;
+}
+
+h1{
+    text-align:center;
+    color:#0b3d91;
+    margin-bottom:5px;
+}
+
+.subtitulo{
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.panel{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    min-width:1500px;
+    border-collapse:collapse;
+    text-align:center;
+}
+
+th{
+    background:#0b3d91;
+    color:white;
+    padding:8px;
+    border:1px solid #ccc;
+    font-size:13px;
+}
+
+td{
+    border:1px solid #ccc;
+    padding:6px;
+    background:white;
+    font-size:12px;
+}
+
+.grupo{
+    color:white;
+    font-weight:bold;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    text-align:center;
+    min-width:35px;
+}
+
+.a{background:#10b981;}
+.b{background:#2563eb;}
+.c{background:#f59e0b;}
+.d{background:#7c3aed;}
+.e{background:#16a34a;}
+.f{background:#ef4444;}
+.g{background:#ec4899;}
+.h{background:#06b6d4;}
+.i{background:#22c55e;}
+.j{background:#3b82f6;}
+.k{background:#f97316;}
+.l{background:#9333ea;}
+
+.sticker{
+    cursor:pointer;
+    transition:0.2s;
+    user-select:none;
+}
+
+.sticker:hover{
+    background:#dbeafe;
+}
+
+.tengo{
+    background:#22c55e !important;
+    color:white;
+    font-weight:bold;
+}
+
+.repetida{
+    background:#D4AF37 !important;
+    color:black;
+    font-weight:bold;
+}
+
+.stats{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:#0b3d91;
+    color:white;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.card h2{
+    margin:10px 0 0;
+}
+
+.buscador{
+    width:100%;
+    padding:12px;
+    margin-bottom:20px;
+    border-radius:10px;
+    border:none;
+    font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>ÁLBUM FIFA WORLD CUP 2026</h1>
+
+<div class="subtitulo">
+PLANILLA DE CONTROL DE STICKERS
+</div>
+
+<input
+type="text"
+class="buscador"
+id="buscador"
+placeholder="Buscar selección o sticker...">
+
+<div class="panel">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>GRUPO</th>
+<th>EQUIPO</th>
+
+<th>FWC1</th>
+<th>FWC2</th>
+<th>FWC3</th>
+<th>FWC4</th>
+<th>FWC5</th>
+<th>FWC6</th>
+<th>FWC7</th>
+<th>FWC8</th>
+<th>FWC9</th>
+<th>FWC10</th>
+<th>FWC11</th>
+<th>FWC12</th>
+<th>FWC13</th>
+<th>FWC14</th>
+<th>FWC15</th>
+<th>FWC16</th>
+<th>FWC17</th>
+<th>FWC18</th>
+<th>FWC19</th>
+<th>FWC20</th>
+
+</tr>
+
+</thead>
+
+<tbody id="contenido"></tbody>
+
+</table>
+
+</div>
+
+<div class="stats">
+
+<div class="card">
+<p>Conseguidas</p>
+<h2 id="conseguidas">0</h2>
+</div>
+
+<div class="card">
+<p>Faltantes</p>
+<h2 id="faltantes">1005</h2>
+</div>
+
+<div class="card">
+<p>Repetidas</p>
+<h2 id="repetidas">0</h2>
+</div>
+
+<div class="card">
+<p>Progreso</p>
+<h2 id="progreso">0%</h2>
+</div>
+
+</div>
+
+<script>
+
+const TOTAL = 1005;
+
+const grupos = {
+
+"A":[
+"Mexico",
+"South Africa",
+"Korea Republic",
+"Czechia"
+],
+
+"B":[
+"Canada",
+"Bosnia-Herzegovina",
+"Qatar",
+"Switzerland"
+],
+
+"C":[
+"Brazil",
+"Morocco",
+"Haiti",
+"Scotland"
+],
+
+"D":[
+"USA",
+"Paraguay",
+"Australia",
+"Turkiye"
+],
+
+"E":[
+"Germany",
+"Curacao",
+"Cote d'Ivoire",
+"Ecuador"
+],
+
+"F":[
+"Netherlands",
+"Japan",
+"Sweden",
+"Tunisia"
+],
+
+"G":[
+"Belgium",
+"Egypt",
+"Iran",
+"New Zealand"
+],
+
+"H":[
+"Spain",
+"Cabo Verde",
+"Saudi Arabia",
+"Uruguay"
+],
+
+"I":[
+"France",
+"Senegal",
+"Iraq",
+"Norway"
+],
+
+"J":[
+"Argentina",
+"Algeria",
+"Austria",
+"Jordan"
+],
+
+"K":[
+"Portugal",
+"Congo DR",
+"Uzbekistan",
+"Colombia"
+],
+
+"L":[
+"England",
+"Croatia",
+"Ghana",
+"Panama"
+]
+
+};
+
+const tbody =
+document.getElementById(
+"contenido"
+);
+
+let conseguidas =
+JSON.parse(
+localStorage.getItem(
+"conseguidas"
+)
+) || [];
+
+let repetidas =
+JSON.parse(
+localStorage.getItem(
+"repetidas"
+)
+) || [];
+
+function guardar(){
+
+    localStorage.setItem(
+    "conseguidas",
+    JSON.stringify(conseguidas)
+    );
+
+    localStorage.setItem(
+    "repetidas",
+    JSON.stringify(repetidas)
+    );
+
+}
+
+function actualizarStats(){
+
+    document.getElementById(
+    "conseguidas"
+    ).textContent =
+    conseguidas.length;
+
+    document.getElementById(
+    "faltantes"
+    ).textContent =
+    TOTAL - conseguidas.length;
+
+    document.getElementById(
+    "repetidas"
+    ).textContent =
+    repetidas.length;
+
+    document.getElementById(
+    "progreso"
+    ).textContent =
+    Math.floor(
+    (conseguidas.length/TOTAL)
+    *100
+    ) + "%";
+
+}
+
+function crearSticker(td,codigo){
+
+    td.textContent = codigo;
+
+    td.classList.add(
+    "sticker"
+    );
+
+    if(
+    conseguidas.includes(
+    codigo
+    )
+    ){
+        td.classList.add(
+        "tengo"
+        );
+    }
+
+    if(
+    repetidas.includes(
+    codigo
+    )
+    ){
+        td.classList.add(
+        "repetida"
+        );
+    }
+
+    td.addEventListener(
+    "click",()=>{
+
+        td.classList.toggle(
+        "tengo"
+        );
+
+        if(
+        td.classList.contains(
+        "tengo"
+        )
+        ){
+
+            if(
+            !conseguidas.includes(
+            codigo
+            )
+            ){
+                conseguidas.push(
+                codigo
+                );
+            }
+
+        }else{
+
+            conseguidas =
+            conseguidas.filter(
+            s=>s!==codigo
+            );
+
+        }
+
+        guardar();
+        actualizarStats();
+
+    });
+
+    td.addEventListener(
+    "contextmenu",(e)=>{
+
+        e.preventDefault();
+
+        td.classList.toggle(
+        "repetida"
+        );
+
+        if(
+        td.classList.contains(
+        "repetida"
+        )
+        ){
+
+            if(
+            !repetidas.includes(
+            codigo
+            )
+            ){
+                repetidas.push(
+                codigo
+                );
+            }
+
+        }else{
+
+            repetidas =
+            repetidas.filter(
+            s=>s!==codigo
+            );
+
+        }
+
+        guardar();
+        actualizarStats();
+
+    });
+
+}
+
+function crearEspeciales(
+titulo,
+prefijo,
+cantidad,
+color
+){
+
+    const tr =
+    document.createElement("tr");
+
+    const lateral =
+    document.createElement("td");
+
+    lateral.className =
+    "grupo " + color;
+
+    lateral.textContent =
+    titulo;
+
+    tr.appendChild(lateral);
+
+    const nombre =
+    document.createElement("td");
+
+    nombre.textContent =
+    titulo;
+
+    nombre.style.fontWeight =
+    "bold";
+
+    tr.appendChild(nombre);
+
+    for(let i=1;i<=20;i++){
+
+        const td =
+        document.createElement("td");
+
+        if(i <= cantidad){
+
+            crearSticker(
+            td,
+            prefijo + i
+            );
+
+        }
+
+        tr.appendChild(td);
+
+    }
+
+    tbody.appendChild(tr);
+
+}
+
+crearEspeciales(
+"FWC",
+"FWC",
+9,
+"a"
+);
+
+for(const letra in grupos){
+
+    grupos[letra].forEach(
+    (equipo,index)=>{
+
+        const tr =
+        document.createElement("tr");
+
+        if(index===0){
+
+            const grupo =
+            document.createElement("td");
+
+            grupo.className =
+            "grupo " +
+            letra.toLowerCase();
+
+            grupo.rowSpan = 4;
+
+            grupo.textContent =
+            "GRUPO " + letra;
+
+            tr.appendChild(grupo);
+
+        }
+
+        const tdEquipo =
+        document.createElement("td");
+
+        tdEquipo.textContent =
+        equipo;
+
+        tr.appendChild(tdEquipo);
+
+        for(let i=1;i<=20;i++){
+
+            const td =
+            document.createElement("td");
+
+            crearSticker(
+            td,
+            letra + i
+            );
+
+            tr.appendChild(td);
+
+        }
+
+        tbody.appendChild(
+        tr
+        );
+
+    });
+
+}
+
+crearEspeciales(
+"FWC",
+"FWC",
+20,
+"b"
+);
+
+crearEspeciales(
+"CC",
+"CC-",
+14,
+"c"
+);
+
+document.getElementById(
+"buscador"
+).addEventListener(
+"input",(e)=>{
+
+    const valor =
+    e.target.value
+    .toLowerCase();
+
+    document.querySelectorAll(
+    "#contenido tr"
+    ).forEach(tr=>{
+
+        tr.style.display =
+
+        tr.innerText
+        .toLowerCase()
+        .includes(valor)
+
+        ? ""
+
+        : "none";
+
+    });
+
+});
+
+actualizarStats();
+
+</script>
+
+</body>
+</html>
